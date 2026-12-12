@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc"
+     font-family="-apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Thai', 'Noto Sans JP', Arial, sans-serif">
+  <title id="title">UnitPrice — compare two bags of oats</title>
+  <desc id="desc">On a supermarket shelf, A costs $3.00 for 750 g and B costs $3.80 for 1 kg.
+    A GET request compares $4.00 with $3.80 per kg. The response picks B, saving $0.20 per kg.
+    B is 5% cheaper per kg than A.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="0">
+      <stop stop-color="#dec8a2"/>
+      <stop offset=".1" stop-color="#fff0d0"/>
+      <stop offset=".42" stop-color="#fff7e4"/>
+      <stop offset=".89" stop-color="#f7e8c6"/>
+      <stop offset="1" stop-color="#d9bf90"/>
+    </linearGradient>
+    <linearGradient id="enamel" x2="0" y2="1">
+      <stop stop-color="#fffef7"/>
+      <stop offset=".8" stop-color="#e0e5dc"/>
+      <stop offset="1" stop-color="#cbd5cd"/>
+    </linearGradient>
+    <pattern id="shelf-slots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="6" height="10" x="11" y="9" rx="3" fill="#afc6b7"/>
+    </pattern>
+    <g id="ear" fill="#ecac4c" stroke="#885626" stroke-linecap="round" stroke-width="1.4">
+      <path d="M0 2Q-4-26 0-55" fill="none" stroke-width="2.4"/>
+      <path d="M-2-8Q-14-9-15-23Q-3-21-2-8M-2-23Q-14-26-13-38Q-2-35-2-23M-1-38Q-12-42-10-53Q0-48-1-38"/>
+      <path d="M-2-12Q10-16 11-28Q-1-24-2-12M-2-28Q9-31 11-44Q-1-40-2-28M0-43Q9-55 3-64Q-5-56 0-43"/>
+    </g>
+    <g id="oat-bag">
+      <path d="M15 10H185L183 29Q198 50 196 91L192 188L199 222Q198 235 182 236H17Q2 235 1 222L8 188L4 91Q2 50 17 29Z"
+            fill="url(#paper)" stroke="#947950" stroke-width="2"/>
+      <path d="M16 32L37 42L18 59L11 138L8 78ZM184 32L161 42L183 56L190 141L193 75Z" fill="#bb975e" opacity=".38"/>
+      <path d="M8 175L30 210L5 223M192 170L168 212L196 223" fill="#aa854f" opacity=".36"/>
+      <rect x="13" y="2" width="174" height="23" rx="4" fill="currentColor"/>
+      <path d="M18 6H182M18 21H182" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
+      <path d="M20 12H182" stroke="#172f29" opacity=".3" stroke-width="9" stroke-dasharray="2 4"/>
+      <path d="M19 30Q100 35 181 30" fill="none" stroke="#ba9e68" stroke-width="2"/>
+      <path d="M25 88Q100 13 175 88L175 159Q112 203 25 159Z" fill="#fffaf0"/>
+      <path d="M26 93Q100 9 174 93" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="100" cy="54" r="9" fill="currentColor"/>
+      <path d="M94 55L100 51L106 55M100 52V60" stroke="#fffaf0" stroke-width="2" fill="none"/>
+      <use xlink:href="#ear" transform="translate(41 149) rotate(-13)"/>
+      <use xlink:href="#ear" transform="translate(159 149) scale(-1 1) rotate(-13)"/>
+      <text x="100" y="108" fill="#193930" font-weight="800" font-size="36" text-anchor="middle" letter-spacing="-1">OATS</text>
+      <path d="M72 118H128" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="124" cy="151" r="20" fill="#f1b546"/>
+      <path d="M61 136l5-3 5 3m5-8 4-2 4 2" fill="none" stroke="#214b3a" stroke-width="2" stroke-linecap="round"/>
+      <path d="M7 152Q42 130 93 159Q156 130 193 146L192 188L198 221H2L8 188Z" fill="#90b988"/>
+      <path d="M7 150Q68 153 124 185L193 163L192 188L198 221H2L8 188Z" fill="currentColor"/>
+      <path d="M4 215Q89 162 193 151L192 188L198 222H3Z" fill="#194d3e"/>
+      <path d="M192 160Q151 166 125 178M193 170L164 177M7 165L36 174M6 177L29 185"
+            stroke="#f5d9a0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M3 222Q100 228 197 222L193 230Q98 237 7 230Z" fill="currentColor"/>
+      <rect x="43" y="174" width="114" height="40" rx="20" fill="#fff9e9"/>
+    </g>
+    <g id="label">
+      <rect x="2" y="4" width="217" height="76" rx="8" fill="#98aa9f"/>
+      <rect width="217" height="76" rx="8" fill="#fffefa" stroke="#a8b9ac" stroke-width="2"/>
+      <path d="M174 18V57m4-39v39m8-39v39m9-39v39" stroke="#46564c" stroke-width="2"/>
+      <path d="M182 18V57m9-39v39m8-39v39" stroke="#46564c" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="640" rx="32" fill="#f4f6ee"/>
+  <g id="identity" fill="#103d33">
+    <path d="M50 55Q50 47 58 47H89L119 77Q123 82 118 87L94 111Q89 116 84 111L50 77Z" fill="#0f7b5f"/>
+    <circle cx="65" cy="62" r="5" fill="#f4f6ee"/>
+    <path d="M76 81L85 90L101 73" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="137" y="102" font-weight="800" font-size="65" letter-spacing="-2.5">UnitPrice</text>
+    <text x="50" y="148" font-size="27" font-weight="500">See which pack costs less per kilo.</text>
+  </g>
+
+  <g id="supermarket">
+    <rect x="45" y="183" width="514" height="230" rx="20" fill="#dce9dd"/>
+    <rect x="51" y="187" width="502" height="205" rx="16" fill="url(#shelf-slots)" opacity=".7"/>
+    <path d="M45 382H559L578 417H26Z" fill="#bbcfc2"/>
+    <path d="M45 389H559L578 417H26Z" fill="#e4ede4"/>
+    <ellipse cx="179" cy="401" rx="110" ry="9" fill="#a1b6a4"/>
+    <ellipse cx="421" cy="401" rx="125" ry="10" fill="#a1b6a4"/>
+    <g id="pack-a" transform="translate(87 201) scale(.85)" color="#b56226">
+      <use xlink:href="#oat-bag"/>
+      <text x="100" y="202" font-weight="700" font-size="25" text-anchor="middle" fill="#193930">750 g</text>
+    </g>
+    <g id="pack-b" transform="translate(313 165)" color="#0f7b5f">
+      <use xlink:href="#oat-bag"/>
+      <text x="100" y="202" font-weight="700" font-size="25" text-anchor="middle" fill="#193930">1 kg</text>
+    </g>
+    <rect x="26" y="414" width="552" height="90" rx="9" fill="#96ac9d"/>
+    <rect x="26" y="414" width="552" height="82" rx="8" fill="url(#enamel)"/>
+    <rect x="36" y="429" width="532" height="52" rx="5" fill="#c9d4cb"/>
+    <path d="M39 429H565M39 481H565" stroke="#aebeb3" stroke-width="3"/>
+    <g id="price-a" transform="translate(65 417)">
+      <use xlink:href="#label"/>
+      <rect x="12" y="11" width="34" height="34" rx="8" fill="#ffe1ab"/>
+      <text x="29" y="36" text-anchor="middle" font-size="22" font-weight="800" fill="#733812">A</text>
+      <text x="57" y="39" font-size="33" font-weight="750" fill="#112f28">$3.00</text>
+      <text x="57" y="64" font-size="19" font-weight="600" fill="#466057">$4.00 / kg</text>
+    </g>
+    <g id="price-b" transform="translate(304 417)">
+      <use xlink:href="#label"/>
+      <rect x="12" y="11" width="34" height="34" rx="8" fill="#0f7b5f"/>
+      <text x="29" y="36" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">B</text>
+      <text x="57" y="39" font-size="33" font-weight="750" fill="#112f28">$3.80</text>
+      <text x="57" y="64" font-size="19" font-weight="600" fill="#0b674f">$3.80 / kg</text>
+    </g>
+  </g>
+  <g id="verdict">
+    <rect x="45" y="531" width="514" height="72" rx="36" fill="#096b52"/>
+    <circle cx="86" cy="567" r="20" fill="#d7f5ba"/>
+    <path d="M76 567L83 574L96 560" fill="none" stroke="#104c39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="123" y="576" font-size="26" font-weight="700" fill="#fff">B is 5% cheaper per kg than A.</text>
+  </g>
+
+  <g id="api-example" fill="#f5fbf8">
+    <rect x="604" y="45" width="636" height="560" rx="25" fill="#ccdbcf"/>
+    <rect x="604" y="38" width="636" height="560" rx="25" fill="#102e2b"/>
+    <rect x="636" y="70" width="79" height="38" rx="9" fill="#95edc3"/>
+    <text x="675" y="96" text-anchor="middle" fill="#103d33" font-size="21" font-weight="800">GET</text>
+    <text x="734" y="97" font-size="24" font-weight="650">Request</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">
+      <text id="request-url" font-size="17.5"><tspan x="636" y="150">https://unitprice.nuttakul-sv.workers.dev/v1/compare</tspan><tspan x="636" y="182" fill="#a9f2d4">?offer=3@750g&amp;offer=3.80@1kg&amp;currency=USD</tspan></text>
+    </g>
+    <path d="M636 223H1199" stroke="#43655e" stroke-width="2"/>
+    <circle cx="675" cy="223" r="20" fill="#254e46"/>
+    <path d="M675 213V232M667 224L675 232L683 224" fill="none" stroke="#acf2d1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="636" y="281" font-size="24" font-weight="650">Response</text>
+    <text x="1204" y="280" text-anchor="end" font-size="18" fill="#c0dbd2">Selected fields</text>
+    <g id="response" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+       font-size="21" fill="#f6fbf8">
+      <text x="636" y="320">{</text>
+      <text x="662" y="351"><tspan fill="#9ae7d1">"per"</tspan>: <tspan fill="#ffe299">"kg"</tspan>,</text>
+      <text x="662" y="382"><tspan fill="#9ae7d1">"cheapest"</tspan>: [<tspan fill="#ffe299">"B"</tspan>],</text>
+      <text x="662" y="413"><tspan fill="#9ae7d1">"savings"</tspan>: {</text>
+      <text x="688" y="444"><tspan fill="#9ae7d1">"percent"</tspan>: <tspan fill="#ffd2ad">5</tspan>,</text>
+      <text x="688" y="475"><tspan fill="#9ae7d1">"formatted_per_unit"</tspan>: <tspan fill="#ffe299">"$0.20"</tspan></text>
+      <text x="662" y="506">},</text>
+      <text x="662" y="537"><tspan fill="#9ae7d1">"verdict"</tspan>: <tspan fill="#ffe299">"B is 5% cheaper per kg than A."</tspan></text>
+      <text x="636" y="568">}</text>
+    </g>
+  </g>
+</svg>

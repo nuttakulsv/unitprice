@@ -6,6 +6,8 @@ Enter the price and size of two or more packs and find out which one is really c
 
 [![CI](https://github.com/nuttakulsv/unitprice/actions/workflows/ci.yml/badge.svg)](https://github.com/nuttakulsv/unitprice/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-0f7b5f.svg)](LICENSE)
 
+![Oats cost $3.00 for 750 g or $3.80 for 1 kg. The GET response shows that pack B is 5% cheaper per kg.](docs/images/hero.svg)
+
 [Why](#why) · [Quick start](#quick-start) · [Endpoints](#endpoint-reference) · [Units](#worldwide-unit-coverage) · [Parameters](#parameters) · [Limits](#limits--fair-use) · [Privacy](#privacy) · [Sources](#data-sources--licenses) · [Run locally](#run-locally) · [Versioning policy](#versioning-and-deprecation)
 
 Base URL:
@@ -424,6 +426,8 @@ Common aliases include native words in Chinese (simplified/traditional), Japanes
 
 ### Region handling
 
+![A pack labelled 2斤 weighs 1000 g in mainland China and 1200 g in Taiwan. At the prices shown, B wins in mainland China and A in Taiwan.](docs/images/regions.svg)
+
 Use `region=TW` with `size=2斤` to mean 1200 g. The same size is 1000 g in CN and 1209.57964 g in HK/MO. Explicit ids such as `jin_cn`, `jin_tw`, `catty_hk` and `kin_jp` keep their definitions in every region.
 
 | Ambiguous alias | Default | Regional choices |
@@ -489,6 +493,8 @@ Indian grouping such as `1,00,000.50` means 100000.50. A single comma or dot fol
 The response reports the number locale in `locale`. Lookup removes unsupported subtags, then falls back to `en`. A differing original tag appears in `locale_requested`. A malformed tag returns 400.
 
 ### How much to buy
+
+![For 2 kg of oats, one pack of each size costs 7,50 € instead of 9,00 € for either size alone.](docs/images/how-it-works.svg)
 
 Add `need=2kg` to GET or POST comparisons, or use any compatible size. Each offer reports `packs_needed`, `total_cost`, `total_cost_exact`, `formatted_total_cost`, `leftover` and `leftover_unit` for buying that offer alone. The top-level `cheapest_plan` includes these totals and a `purchases` list of labels, pack counts and costs. Leftovers use the requested need unit. A mass and volume comparison can use either with the supplied density.
 
@@ -620,7 +626,7 @@ Unit names and mathematical definitions are factual data. Source publications re
 
 ## Run locally
 
-Use Node 24 or later.
+Use Node 24 or later. The illustration test uses the Python 3 standard library to check SVG files as XML.
 
 ```sh
 npm install

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1280" height="496" viewBox="0 0 1280 496" role="img" aria-labelledby="title desc"
+     font-family="-apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Thai', 'Noto Sans JP', Arial, sans-serif"
+     fill="#143d34">
+  <title id="title">Comparing 2斤 with 1 kg in two markets</title>
+  <desc id="desc">Pack A is labelled 2斤. It weighs 1000 g in mainland China and 1200 g in Taiwan.
+    Pack B weighs 1 kg in both places. At the local prices shown, B is cheaper per kg in mainland China and A is cheaper in Taiwan.</desc>
+  <defs>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#c3d6ce"/>
+      <stop offset=".5" stop-color="#eef1e8"/>
+      <stop offset="1" stop-color="#a6bdb4"/>
+    </linearGradient>
+    <linearGradient id="sack">
+      <stop stop-color="#d49745"/>
+      <stop offset=".27" stop-color="#ffdd98"/>
+      <stop offset=".8" stop-color="#f4be6b"/>
+      <stop offset="1" stop-color="#cd8538"/>
+    </linearGradient>
+    <g id="scale">
+      <ellipse cx="91" cy="196" rx="93" ry="10" fill="#d6e1d8"/>
+      <rect x="25" y="185" width="26" height="13" rx="4" fill="#153e38"/>
+      <rect x="131" y="185" width="26" height="13" rx="4" fill="#153e38"/>
+      <path d="M32 126H150L171 156H11Z" fill="#378b71" stroke="#0a5948" stroke-width="2"/>
+      <rect x="9" y="145" width="164" height="46" rx="9" fill="#096b52" stroke="#0a5948" stroke-width="2"/>
+      <rect x="21" y="153" width="114" height="30" rx="5" fill="#dcf4cc"/>
+      <circle cx="153" cy="168" r="9" fill="#ffcc79"/>
+      <path d="M3 109H179V118Q174 129 160 129H22Q8 129 3 118Z" fill="url(#steel)" stroke="#52796c" stroke-width="2"/>
+      <path d="M8 116H174" stroke="#fff" stroke-width="3"/>
+      <path d="M52 12H130L129 24Q149 48 149 92L142 109H40L33 92Q33 48 53 24Z"
+            fill="url(#sack)" stroke="#925220" stroke-width="2"/>
+      <path d="M53 25L69 31L49 42M129 25L113 31L133 42" fill="#cb8139"/>
+      <rect x="47" y="2" width="88" height="16" rx="4" fill="#9c4a17"/>
+      <path d="M52 10H130" stroke="#e5a663" stroke-width="7" stroke-dasharray="2 4"/>
+      <path d="M36 80Q66 85 100 100Q122 88 146 84L143 106H39Z" fill="#b9692a"/>
+      <rect x="47" y="42" width="88" height="48" rx="13" fill="#fff8df" stroke="#ac6125" stroke-width="2"/>
+      <text x="91" y="76" font-size="29" font-weight="750" text-anchor="middle" fill="#713512">2斤</text>
+    </g>
+    <g id="frame">
+      <rect width="586" height="352" rx="24" fill="#fffefa"/>
+      <path d="M28 79H558" stroke="#d5e2db" stroke-width="2"/>
+      <rect x="408" y="21" width="150" height="40" rx="10" fill="#dfefe6"/>
+      <use xlink:href="#scale" x="28" y="91"/>
+      <g font-size="19" font-weight="600" fill="#425f56">
+        <text x="245" y="130">Pack</text>
+        <text x="415" y="130" text-anchor="end">Price</text>
+        <text x="547" y="130" text-anchor="end">Per kg</text>
+      </g>
+      <path d="M245 144H547M245 211H547" stroke="#d4e2db" stroke-width="2"/>
+      <rect x="245" y="161" width="36" height="36" rx="9" fill="#ffe1ab"/>
+      <text x="263" y="187" font-size="23" text-anchor="middle" font-weight="750" fill="#733812">A</text>
+      <rect x="245" y="228" width="36" height="36" rx="9" fill="#d8eee0"/>
+      <text x="263" y="254" font-size="23" text-anchor="middle" font-weight="750" fill="#0a5948">B</text>
+      <rect x="28" y="300" width="530" height="1" fill="#d5e2db"/>
+      <circle cx="47" cy="326" r="13" fill="#0b7257"/>
+      <path d="M41 326L45 330L53 322" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="496" rx="32" fill="#102e2b"/>
+  <g id="heading" fill="#fffefa">
+    <text x="46" y="69" font-size="40" font-weight="750" letter-spacing="-.8">How much does 2斤 weigh?</text>
+    <text x="1218" y="65" font-size="25" font-weight="600" text-anchor="end" fill="#b8edd4">Pack A = 2斤   ·   Pack B = 1 kg</text>
+  </g>
+
+  <g id="mainland-china" transform="translate(36 106)">
+    <use xlink:href="#frame"/>
+    <text x="30" y="51" font-size="28" font-weight="750">Mainland China · CNY</text>
+    <text x="483" y="48" text-anchor="middle" font-size="21" fill="#0c5946"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">region=CN</text>
+    <text x="106" y="267" text-anchor="middle" font-size="23" font-weight="700">1000 g</text>
+    <g text-anchor="end" font-size="23" font-weight="600">
+      <text x="415" y="187">¥11.00</text>
+      <text x="547" y="187">¥11.00</text>
+      <text x="415" y="254">¥10.00</text>
+      <rect x="434" y="224" width="126" height="44" rx="11" fill="#d8f2de"/>
+      <text x="547" y="254" font-weight="750" fill="#075d45">¥10.00</text>
+    </g>
+    <text x="74" y="334" font-size="23" font-weight="650" fill="#075d45">B is 9.09% cheaper per kg than A.</text>
+  </g>
+  <g id="taiwan" transform="translate(658 106)">
+    <use xlink:href="#frame"/>
+    <text x="30" y="51" font-size="28" font-weight="750">Taiwan · TWD</text>
+    <text x="483" y="48" text-anchor="middle" font-size="21" fill="#0c5946"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">region=TW</text>
+    <text x="106" y="267" text-anchor="middle" font-size="23" font-weight="700">1200 g</text>
+    <g text-anchor="end" font-size="23" font-weight="600">
+      <text x="415" y="187">$110.00</text>
+      <rect x="434" y="157" width="126" height="44" rx="11" fill="#d8f2de"/>
+      <text x="547" y="187" font-weight="750" fill="#075d45">$91.67</text>
+      <text x="415" y="254">$100.00</text>
+      <text x="547" y="254">$100.00</text>
+    </g>
+    <text x="74" y="334" font-size="23" font-weight="650" fill="#075d45">A is 8.33% cheaper per kg than B.</text>
+  </g>
+</svg>

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="title desc"
+     font-family="-apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Thai', 'Noto Sans JP', Arial, sans-serif"
+     fill="#133d34">
+  <title id="title">How UnitPrice finds the cheapest way to buy 2 kg of oats</title>
+  <desc id="desc">A weighs 750 g and costs 3,00 €. B weighs 1250 g and costs 4,50 €.
+    Buying three of A or two of B costs 9,00 €. The planner picks one of each for 7,50 € with 0 kg left over.</desc>
+  <defs>
+    <linearGradient id="kraft">
+      <stop stop-color="#c9ac79"/>
+      <stop offset=".12" stop-color="#fff0d1"/>
+      <stop offset=".7" stop-color="#fff8e4"/>
+      <stop offset="1" stop-color="#e1c48b"/>
+    </linearGradient>
+    <g id="grain" fill="#eaa54b" stroke="#935621" stroke-width="1">
+      <path d="M1 0Q-2-22 1-36" fill="none" stroke-width="2"/>
+      <path d="M0-3Q-9-6-9-15Q-1-12 0-3M-1-15Q-10-19-8-26Q-1-23-1-15M0-8Q9-10 8-20Q1-17 0-8M0-20Q9-22 9-31Q1-28 0-20M0-27Q-5-35 1-40Q7-34 0-27"/>
+    </g>
+    <g id="bag">
+      <path d="M10 9H110Q119 24 117 49L115 110L119 134Q118 141 108 142H12Q2 141 1 134L5 110L3 49Q1 24 10 9Z"
+            fill="url(#kraft)" stroke="#a78858" stroke-width="1.5"/>
+      <rect x="8" width="104" height="14" rx="2" fill="currentColor"/>
+      <path d="M12 7H108" stroke="#123d31" stroke-width="7" opacity=".35" stroke-dasharray="1.5 3"/>
+      <path d="M10 18L24 23L7 38M110 18L96 23L113 38" fill="#caa466" opacity=".6"/>
+      <path d="M16 57Q60 13 104 57V99H16Z" fill="#fff9ea"/>
+      <path d="M16 57Q60 13 104 57" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="60" cy="35" r="5" fill="currentColor"/>
+      <use xlink:href="#grain" transform="translate(30 89) rotate(-15)"/>
+      <use xlink:href="#grain" transform="translate(90 89) scale(-1 1) rotate(-15)"/>
+      <circle cx="74" cy="96" r="12" fill="#f5b542"/>
+      <path d="M5 94Q36 79 64 99L116 89V127H5Z" fill="#8db784"/>
+      <path d="M4 97Q31 96 83 118L116 104L119 133H1Z" fill="currentColor"/>
+      <path d="M1 133Q64 96 116 91L119 133Z" fill="#184b3a"/>
+      <path d="M5 134Q60 137 115 134L113 139H8Z" fill="currentColor"/>
+      <path d="M6 105L28 112M116 99L92 106M6 113L17 117M116 107L105 110"
+            stroke="#f9dea6" stroke-width="2" fill="none"/>
+    </g>
+    <g id="small">
+      <use xlink:href="#bag" color="#b56226"/>
+      <text x="60" y="79" font-weight="800" font-size="40" text-anchor="middle" fill="#793d15">A</text>
+    </g>
+    <g id="large">
+      <use xlink:href="#bag" color="#0f7b5f"/>
+      <text x="60" y="79" font-weight="800" font-size="40" text-anchor="middle" fill="#0a684f">B</text>
+    </g>
+    <g id="next">
+      <circle r="24" fill="#f4f6ee"/>
+      <path d="M-10 0H10M2-9L11 0L2 9" fill="none" stroke="#0f7259" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="560" rx="32" fill="#f4f6ee"/>
+  <g id="heading">
+    <text x="48" y="78" font-size="44" font-weight="750" letter-spacing="-1">What’s the cheapest way to buy 2 kg?</text>
+    <rect x="1018" y="32" width="220" height="60" rx="15" fill="#102e2b"/>
+    <text x="1128" y="71" font-size="25" font-weight="600" text-anchor="middle" fill="#a9f2d4"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">need=2kg</text>
+  </g>
+  <g id="shelf-prices" transform="translate(36 124)">
+    <rect width="384" height="400" rx="24" fill="#fffefa" stroke="#d4dfd5" stroke-width="2"/>
+    <circle cx="50" cy="51" r="22" fill="#d8eee0"/>
+    <text x="50" y="59" font-size="24" font-weight="750" text-anchor="middle">1</text>
+    <text x="90" y="61" font-size="28" font-weight="700">Check the shelf</text>
+    <path d="M28 91H356" stroke="#dce5dc" stroke-width="2"/>
+    <ellipse cx="105" cy="268" rx="66" ry="8" fill="#dce4d9"/>
+    <ellipse cx="276" cy="268" rx="76" ry="8" fill="#dce4d9"/>
+    <use xlink:href="#small" transform="translate(53 143) scale(.86)"/>
+    <use xlink:href="#large" transform="translate(210 111) scale(1.09)"/>
+    <g text-anchor="middle">
+      <g font-size="25" font-weight="500" fill="#435d54">
+        <text x="105" y="317">750 g</text>
+        <text x="276" y="317">1250 g</text>
+      </g>
+      <g font-size="32" font-weight="750">
+        <text x="105" y="362">3,00 €</text>
+        <text x="276" y="362">4,50 €</text>
+      </g>
+    </g>
+  </g>
+
+  <g id="single-size" transform="translate(448 124)">
+    <rect width="384" height="400" rx="24" fill="#fffefa" stroke="#d4dfd5" stroke-width="2"/>
+    <circle cx="50" cy="51" r="22" fill="#d8eee0"/>
+    <text x="50" y="59" font-size="24" font-weight="750" text-anchor="middle">2</text>
+    <text x="90" y="61" font-size="28" font-weight="700">Try one size</text>
+    <path d="M28 91H356M28 244H356" stroke="#dce5dc" stroke-width="2"/>
+    <g id="only-a">
+      <ellipse cx="121" cy="211" rx="90" ry="8" fill="#dce4d9"/>
+      <use xlink:href="#small" transform="translate(33 139) scale(.49)"/>
+      <use xlink:href="#small" transform="translate(92 139) scale(.49)"/>
+      <use xlink:href="#small" transform="translate(151 139) scale(.49)"/>
+      <text x="343" y="157" text-anchor="end" font-size="24" fill="#76502e" font-weight="650">3 × A</text>
+      <text x="343" y="201" text-anchor="end" font-size="32" font-weight="750">9,00 €</text>
+    </g>
+    <g id="only-b">
+      <ellipse cx="121" cy="368" rx="86" ry="8" fill="#dce4d9"/>
+      <use xlink:href="#large" transform="translate(43 277) scale(.63)"/>
+      <use xlink:href="#large" transform="translate(123 277) scale(.63)"/>
+      <text x="343" y="313" text-anchor="end" font-size="24" fill="#0b674f" font-weight="650">2 × B</text>
+      <text x="343" y="357" text-anchor="end" font-size="32" font-weight="750">9,00 €</text>
+    </g>
+  </g>
+
+  <g id="cheapest-plan" transform="translate(860 124)">
+    <rect width="384" height="400" rx="24" fill="#d9f1df" stroke="#82bca1" stroke-width="2"/>
+    <circle cx="50" cy="51" r="22" fill="#096b52"/>
+    <text x="50" y="59" font-size="24" font-weight="750" text-anchor="middle" fill="#fff">3</text>
+    <text x="90" y="61" font-size="28" font-weight="700">Mix both sizes</text>
+    <path d="M28 91H356" stroke="#a8d2b7" stroke-width="2"/>
+    <g id="basket">
+      <ellipse cx="192" cy="266" rx="116" ry="10" fill="#b7dcc3"/>
+      <path d="M95 187H289L275 239H109Z" fill="#115041"/>
+      <use xlink:href="#small" transform="translate(110 121) rotate(-7 45 60) scale(.72)"/>
+      <use xlink:href="#large" transform="translate(190 106) rotate(7 48 65) scale(.82)"/>
+      <path d="M94 199H290L277 253Q275 264 263 264H121Q109 264 107 253Z" fill="#0f7b5f" stroke="#085343" stroke-width="3"/>
+      <path d="M124 217L129 247M151 217L154 247M178 217V247M206 217V247M233 217L230 247M260 217L255 247"
+            stroke="#b3e2c4" stroke-width="10" stroke-linecap="round"/>
+      <rect x="82" y="187" width="220" height="17" rx="8" fill="#0a5546"/>
+      <path d="M108 195L189 223M276 195L195 223" fill="none" stroke="#153e35" stroke-width="9" stroke-linecap="round"/>
+      <rect x="171" y="214" width="42" height="18" rx="9" fill="#f5bb55" stroke="#6c491f" stroke-width="2"/>
+      <circle cx="108" cy="195" r="4" fill="#a4d8be"/>
+      <circle cx="276" cy="195" r="4" fill="#a4d8be"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="192" y="328" font-size="49" font-weight="800" fill="#07593f">7,50 €</text>
+      <text x="192" y="369" font-size="22" font-weight="600">A + B  ·  0 kg left over</text>
+    </g>
+  </g>
+  <use xlink:href="#next" x="434" y="332"/>
+  <use xlink:href="#next" x="846" y="332"/>
+</svg>

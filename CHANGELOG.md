@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Docs
+
+- Illustrate the shelf comparison and GET response, the shopping planner and regional weights in the README. Check the SVG files and displayed values against the local API.
+
 ## 1.4.0 — 2026-12-12
 
 ### Added
