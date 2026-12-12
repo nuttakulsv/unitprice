@@ -2,7 +2,7 @@ import { workloads, runRequest } from './workloads.mjs';
 
 // Account for Node's lazy Fetch initialization separately from endpoint CPU.
 const init = performance.now();
-new Request('https://example.test/');
+void new Request('https://example.test/');
 console.log(`Fetch initialization ${(performance.now() - init).toFixed(2)} ms`);
 const start = performance.now();
 const { default: app } = await import('../src/index.ts');

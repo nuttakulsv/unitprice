@@ -1,3 +1,4 @@
+const clean = value => String(value).replace(/[\r\n\u2028\u2029]+/g, ' ');
 const base = (process.env.UNITPRICE_BASE_URL ?? 'https://unitprice.nuttakul-sv.workers.dev').replace(/\/$/, '');
 
 try {
@@ -16,9 +17,9 @@ try {
   if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('Unexpected HTTP response ' + response.status);
   const data = await response.json();
   if (!response.ok) throw new Error(data.error?.message ?? `HTTP ${response.status}`);
-  console.log(data.verdict);
+  console.log(clean(data.verdict));
   console.log(JSON.stringify(data, null, 2));
 } catch (error) {
-  console.error(error.message);
+  console.error(clean(error.message));
   process.exitCode = 1;
 }

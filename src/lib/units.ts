@@ -311,5 +311,5 @@ export function regions(input: Record<string, unknown> = {}) {
   const options = formatOptions(input);
   const { locale } = options;
   const names = new Intl.DisplayNames([locale], { type: "region" });
-  return { ...localeFields(options), regions: [...new Set(units.flatMap(unit => unit.regions))].sort().map(code => ({ code, name: names.of(code) ?? code })) };
+  return { ...localeFields(options), regions: [...new Set(units.flatMap(unit => unit.regions))].sort((a, b) => a.localeCompare(b, "en")).map(code => ({ code, name: names.of(code) ?? code })) };
 }
