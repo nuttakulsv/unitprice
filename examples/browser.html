@@ -19,7 +19,7 @@
   <p>Enter each offer as price@size, such as 3@750g. Use the same currency.</p>
   <form>
     <label for="base">API base URL (change for local development)</label>
-    <input id="base" value="https://unitprice.nuttakulsv.workers.dev" type="url" required>
+    <input id="base" value="https://unitprice.nuttakul-sv.workers.dev" type="url" required>
     <label for="first">Offer A</label><input id="first" value="3@750g" required>
     <label for="second">Offer B</label><input id="second" value="3.80@1kg" required>
     <button>Compare</button>
@@ -38,8 +38,9 @@
       try {
         const base = document.getElementById('base').value.replace(/\/$/, '');
         const response = await fetch(base + '/v1/compare?' + params);
+        if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('Unexpected HTTP response ' + response.status);
         const data = await response.json();
-        document.getElementById('answer').textContent = response.ok ? data.verdict : data.error.message;
+        document.getElementById('answer').textContent = response.ok ? data.verdict : data.error?.message ?? `HTTP ${response.status}`;
         document.getElementById('json').textContent = JSON.stringify(data, null, 2);
       } catch (error) {
         document.getElementById('answer').textContent = 'Request failed: ' + error.message;

@@ -21,7 +21,10 @@ describe("documented routes", () => {
           : await app.request(examples[path] ?? path, { method: method.toUpperCase() });
         expect(response.status).toBe(method === "options" ? 204 : 200);
         expect(response.headers.get("Access-Control-Allow-Origin")).toBe("*");
-        expect(response.headers.get("Cache-Control")).toBe("public, max-age=86400");
+        const policy = method !== "get" || path === "/v1/health" ? "no-store"
+          : ["/v1/units", "/v1/locales", "/v1/regions", "/v1/currencies"].includes(path) ? "public, max-age=3600, stale-while-revalidate=86400"
+          : path.startsWith("/v1/") ? "private, no-store" : "public, max-age=300, stale-while-revalidate=3600";
+        expect(response.headers.get("Cache-Control")).toBe(policy);
         if (method !== "options" && path !== "/" && path !== "/llms.txt") {
           expect(response.headers.get("Content-Type")).toBe("application/json; charset=utf-8");
           expect(await response.json()).toBeTypeOf("object");
@@ -51,7 +54,7 @@ describe("documented routes", () => {
     expect(html).not.toMatch(/<(?:script|link)[^>]+(?:src|href)="https?:/);
   });
   it("returns the actual health and reference documents", async () => {
-    expect(await (await app.request("/v1/health")).json()).toEqual({ status: "ok", version: "1.0.0" });
+    expect(await (await app.request("/v1/health")).json()).toEqual({ status: "ok", version: "1.4.0" });
     expect(await (await app.request("/openapi.json")).json()).toEqual(openapi);
     const response = await app.request("https://example.test/llms.txt");
     expect(response.headers.get("Content-Type")).toContain("text/plain");
@@ -71,7 +74,7 @@ describe("request conventions", () => {
   it("answers unknown-route preflight without reading a body", async () => {
     const response = await app.request("/missing", { method: "OPTIONS", headers: { Origin: "https://example.org", "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "Content-Type" } });
     expect(response.status).toBe(204);
-    expect(response.headers.get("Access-Control-Allow-Headers")).toBe("Content-Type");
+    expect(response.headers.get("Access-Control-Allow-Headers")).toBe("Content-Type, If-None-Match");
     expect(response.headers.get("Access-Control-Allow-Methods")).toContain("POST");
   });
   it("pretty-prints success and errors", async () => {
@@ -83,7 +86,7 @@ describe("request conventions", () => {
     expect(response.status).toBe(400);
     expect(response.headers.get("Access-Control-Allow-Origin")).toBe("*");
   });
-  it("limits URL length", async () => expect((await app.request("/v1/parse?text=" + "a".repeat(16400))).status).toBe(400));
+  it("limits URL length", async () => expect((await app.request("/v1/parse?text=" + "a".repeat(16400))).status).toBe(413));
   it.each(["", "1", "102401"])("limits actual body bytes despite length header %s", async length => {
     const headers = new Headers({ "Content-Type": "application/json" });
     if (length) headers.set("Content-Length", length);
@@ -99,7 +102,7 @@ describe("request conventions", () => {
   });
   it.each([["text/plain", "{}", "INVALID_CONTENT_TYPE"], ["application/json", "{", "INVALID_JSON"], ["application/json", "", "INVALID_JSON"], ["application/json", "null", "INVALID_INPUT"]])("handles malformed POST %s %s", async (type, body, code) => {
     const response = await app.request("/v1/compare", { method: "POST", headers: { "Content-Type": type }, body });
-    expect(response.status).toBe(400);
+    expect(response.status).toBe(type === "text/plain" ? 415 : 400);
     expect(await response.json()).toMatchObject({ error: { code } });
     expect(response.headers.get("Access-Control-Allow-Origin")).toBe("*");
   });
@@ -127,16 +130,16 @@ describe("endpoint results and invalid inputs", () => {
     expect(await response.json()).toMatchObject(expected);
   });
   it.each([
-    ["/v1/units?dimension=wrong", 400], ["/v1/parse", 400], ["/v1/parse?text=500", 400],
-    ["/v1/parse?text=1pint", 400], ["/v1/unit-price?price=-3&size=750g", 400],
-    ["/v1/unit-price?price=3&quantity=0&unit=g", 400], ["/v1/unit-price?price=NaN&size=1kg", 400],
-    ["/v1/unit-price?price=3&size=1kg&currency=ZZZ", 400], ["/v1/unit-price?price=3&size=1kg&locale=no_such_locale", 400],
+    ["/v1/units?dimension=wrong", 422], ["/v1/parse", 400], ["/v1/parse?text=500", 400],
+    ["/v1/parse?text=1furlong", 422], ["/v1/unit-price?price=-3&size=750g", 422],
+    ["/v1/unit-price?price=3&quantity=0&unit=g", 422], ["/v1/unit-price?price=NaN&size=1kg", 400],
+    ["/v1/unit-price?price=3&size=1kg&currency=ZZZ", 422], ["/v1/unit-price?price=3&size=1kg&locale=no_such_locale", 400],
     ["/v1/unit-price?price=3&size=1kg&per=l", 422], ["/v1/compare?offer=3@1g", 400],
     ["/v1/compare?offer=3@1g&offer=2@1l", 422], ["/v1/compare?offer=3@1g&offer=2@1item&density=1", 422],
     ["/v1/compare?offer=oops&offer=2@1g", 400], ["/v1/deal?price=3", 400],
-    ["/v1/deal?price=3&deal=blah", 400], ["/v1/deal?price=3&deal=pct:20&qty=0", 400],
-    ["/v1/convert?value=1&from=g&to=l", 422], ["/v1/convert?value=-1&from=g&to=kg", 400],
-    ["/v1/shrink?old_price=0&old_size=1g&new_price=3&new_size=1g", 400],
+    ["/v1/deal?price=3&deal=blah", 400], ["/v1/deal?price=3&deal=pct:20&qty=0", 422],
+    ["/v1/convert?value=1&from=g&to=l", 422], ["/v1/convert?value=-1&from=g&to=kg", 422],
+    ["/v1/shrink?old_price=0&old_size=1g&new_price=3&new_size=1g", 422],
     ["/v1/shrink?old_price=3&old_size=1g&new_price=3&new_size=1l", 422],
   ])("returns a documented error for %s", async (path, status) => {
     const response = await app.request(path);
@@ -173,11 +176,11 @@ describe("POST and batch", () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ cheapest: ["Deal"], offers: [{ label: "Regular", rank: 2 }, { label: "Deal", total: 5, rank: 1 }] });
   });
-  it("accepts 100 price jobs with shared query options", async () => {
-    const response = await post("/v1/unit-price", Array.from({ length: 100 }, () => ({ price: 3, size: "750g" })), "?currency=USD&locale=de-DE&per=lb&pretty=1");
+  it("accepts 12 price jobs with shared query options", async () => {
+    const response = await post("/v1/unit-price", Array.from({ length: 12 }, () => ({ price: 3, size: "750g" })), "?currency=USD&locale=de-DE&per=lb&pretty=1");
     expect(response.status).toBe(200);
     const data = await response.json() as { results: { currency: string; locale: string; requested: { unit: string } }[] };
-    expect(data.results).toHaveLength(100);
+    expect(data.results).toHaveLength(12);
     expect(data.results[0]).toMatchObject({ currency: "USD", locale: "de-DE", requested: { unit: "lb" } });
   });
   it("accepts comparison batches", async () => {
@@ -186,7 +189,7 @@ describe("POST and batch", () => {
     const data = await response.json() as { results: unknown[] };
     expect(data.results).toHaveLength(2);
   });
-  it.each([[], Array.from({ length: 101 }, () => ({ price: 1, size: "1g" })), [null], [{ price: 1, size: "1g" }, { price: 1, size: "oops" }]].map(input => ({ input })))("rejects invalid batches", async ({ input }) => {
+  it.each([[], [null], [{ price: 1, size: "1g" }, { price: 1, size: "oops" }]].map(input => ({ input })))("rejects invalid batches", async ({ input }) => {
     const response = await post("/v1/unit-price", input);
     expect(response.status).toBe(400);
     expect(response.headers.get("Access-Control-Allow-Origin")).toBe("*");

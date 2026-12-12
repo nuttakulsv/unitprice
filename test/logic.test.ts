@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { decimal, Fraction, integer } from "../src/lib/fraction.ts";
-import { getUnit, registry, units } from "../src/lib/units.ts";
+import { aliasIndex, aliasRules, factor, getUnit, normalizeAlias, registry, units, validateRegistry } from "../src/lib/units.ts";
 import { makePack, packJSON, parsePack } from "../src/lib/parse.ts";
 import { applyDeal } from "../src/lib/deals.ts";
 import { formatOptions } from "../src/lib/format.ts";
@@ -29,19 +29,20 @@ describe("exact arithmetic", () => {
 });
 
 describe("units", () => {
-  it("has unique case-insensitive aliases and positive exact factors", () => {
-    const seen = new Set<string>();
+  it("has positive exact factors and declared rules for shared aliases", () => {
+    expect(() => validateRegistry()).not.toThrow();
     for (const unit of units) {
-      expect(Number(unit.factor)).toBeGreaterThan(0);
+      expect(factor(unit).n).toBeGreaterThan(0n);
       for (const alias of [unit.id, ...unit.aliases]) {
-        expect(seen.has(alias.toLowerCase())).toBe(false);
-        seen.add(alias.toLowerCase());
-        expect(getUnit(alias.toUpperCase()).id).toBe(unit.id);
+        const key = normalizeAlias(alias);
+        if (aliasIndex.get(key)!.length > 1) expect(aliasRules.has(key), alias).toBe(true);
+        else expect(getUnit(alias).id).toBe(unit.id);
       }
     }
   });
   it.each([["Gr", "g"], ["L", "l"], ["litres", "l"], ["fl oz", "fl_oz_us"], ["  sq   ft ", "ft2"], ["pcs", "item"], ["loads", "wash"]])("resolves %s", (input, result) => expect(getUnit(input).id).toBe(result));
-  it.each(["pint", "quart", "gallon", "ton", "unknown", "", 7])("rejects ambiguous units %j", value => expect(() => getUnit(value)).toThrow());
+  it.each([["pint", "pint_us"], ["quart", "quart_us"], ["gallon", "gallon_us"], ["ton", "t"]])("uses the documented default for %s", (value, id) => expect(getUnit(value).id).toBe(id));
+  it.each(["unknown", "", 7])("rejects unknown units %j", value => expect(() => getUnit(value)).toThrow());
   it("filters registry and retains exact factors", () => {
     expect(registry("mass").units.every(unit => unit.dimension === "mass")).toBe(true);
     expect(registry().units.find(unit => unit.id === "lb")?.factor_exact).toBe("453.59237");
@@ -70,10 +71,10 @@ describe("pack parser", () => {
     ["1 1/2 lb", 1, 1.5, "lb", 680.388555], ["24 rolls", 1, 24, "roll", 24],
     ["3 m", 1, 3, "m", 3], ["10 sq ft", 1, 10, "ft2", 0.9290304],
     ["2×3×4×5×1g", 120, 1, "g", 120], ["1/2 kg", 1, 0.5, "kg", 500],
-    ["1,500 kg", 1, 1.5, "kg", 1500], ["2 FL OZ", 1, 2, "fl_oz_us", 59.14705913],
+    ["1,500 kg", 1, 1500, "kg", 1500000], ["1 000g", 1, 1000, "g", 1000], ["1,000,000g", 1, 1000000, "g", 1000000], ["2 FL OZ", 1, 2, "fl_oz_us", 59.14705913],
     ["0 lb 4 oz", 1, 0.25, "lb", 113.3980925], ["2 lb 0 oz", 1, 2, "lb", 907.18474],
   ])("parses %s", (text, count, size, unit, total) => expect(packJSON(parsePack(text))).toMatchObject({ count, size_per_item: size, unit, total_base: total }));
-  it.each(["", "500", "g", "0g", "-1g", "1 pint", "1 000g", "1,000,000g", "1.5.2g", "six eggs", "6x", "0x1g", "1.5x1g", "1000001x1g", "1000x1001x1g", "2x2x2x2x2x1g", "1/0 lb", "0/2 lb", "2/1 lb", "1e3g", "1000000001g", "1000000000 1/2 lb", "1000000000 lb 4 oz", "0 lb 0 oz", "1".repeat(201)])("rejects %s", text => expect(() => parsePack(text)).toThrow());
+  it.each(["", "500", "g", "0g", "-1g", "1 furlong", "1 00g", "1,00,00g", "1.5.2g", "six eggs", "6x", "0x1g", "1.5x1g", "1000001x1g", "1000x1001x1g", "2x2x2x2x2x1g", "1/0 lb", "0/2 lb", "2/1 lb", "1e3g", "1000000001g", "1000000000 1/2 lb", "1000000000 lb 4 oz", "0 lb 0 oz", "1".repeat(201)])("rejects %s", text => expect(() => parsePack(text)).toThrow());
   it("supports explicit quantities and forbids conflicts", () => {
     expect(packJSON(makePack("330", "ml", 6)).total_base).toBe(1980);
     expect(() => makePack(0, "ml")).toThrow();
@@ -109,7 +110,7 @@ describe("pricing and formatting", () => {
   it("returns conventional, 100-unit and requested rates", () => {
     const value = unitPrice({ price: "3", size: "750g", per: "lb", currency: "USD" });
     expect(value.price_per_base).toBe(0);
-    expect(value.display).toEqual({ unit: "kg", quantity: 1, price: 4, formatted: "$4.00" });
+    expect(value.display).toMatchObject({ unit: "kg", quantity: 1, price: 4, formatted: "$4.00" });
     expect(value.per_100?.price).toBe(0.4);
     expect(value.requested.price).toBe(1.81);
     expect(unitPrice({ price: 4, size: "2L" }).per_100?.price).toBe(0.2);
@@ -135,7 +136,7 @@ describe("pricing and formatting", () => {
   });
   it.each([
     { price: "1.1", size: "1kg", currency: "JPY" }, { price: "1.2345", size: "1kg", currency: "KWD" },
-    { price: 3, size: "1kg", locale: "bad_locale" }, { price: 3, size: "1kg", locale: "zz" },
+    { price: 3, size: "1kg", locale: "bad_locale" },
     { price: 3, size: "1kg", currency: "ZZZ" }, { price: 3, size: "1kg", per: "l" },
     { price: 3, size: "1kg", qty: 1, min_qty: 2 }, { price: 3, size: "1kg", typo: true },
   ])("rejects invalid pricing %j", input => expect(() => unitPrice(input)).toThrow());

@@ -12,3 +12,13 @@ npx vitest run --maxWorkers=4
 ```
 
 For conversion changes, cite an authoritative definition and test the exact factor. Contributions are licensed under the MIT license.
+
+Unit ids are stable. Add aliases through the regional rules when a spelling has more than one meaning. Keep exact rational factors in the table and rounding at the response boundary. The curated locale list is shared by the page and API.
+
+After changing response behavior, refresh examples from the local app and run the checks again:
+
+```sh
+node scripts/refresh-examples.mjs
+```
+
+Run `node scripts/refresh-examples.mjs` after editing inline scripts or styles to update the page security hashes. Check heavy requests with `node scripts/bench.mjs`.

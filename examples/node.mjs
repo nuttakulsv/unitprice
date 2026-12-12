@@ -1,4 +1,4 @@
-const base = (process.env.UNITPRICE_BASE_URL ?? 'https://unitprice.nuttakulsv.workers.dev').replace(/\/$/, '');
+const base = (process.env.UNITPRICE_BASE_URL ?? 'https://unitprice.nuttakul-sv.workers.dev').replace(/\/$/, '');
 
 try {
   const response = await fetch(base + '/v1/compare', {
@@ -13,8 +13,9 @@ try {
     }),
     signal: AbortSignal.timeout(10000),
   });
+  if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('Unexpected HTTP response ' + response.status);
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error.message);
+  if (!response.ok) throw new Error(data.error?.message ?? `HTTP ${response.status}`);
   console.log(data.verdict);
   console.log(JSON.stringify(data, null, 2));
 } catch (error) {

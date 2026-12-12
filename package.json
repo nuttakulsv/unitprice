@@ -1,6 +1,6 @@
 {
   "name": "unitprice",
-  "version": "1.0.0",
+  "version": "1.4.0",
   "description": "Compare pack prices per kilogram, litre or item, including multipacks and deals",
   "repository": {
     "type": "git",

@@ -1,4 +1,4 @@
-import { fail } from "./errors.ts";
+import { fail, invalid } from "./errors.ts";
 
 function gcd(a: bigint, b: bigint): bigint {
   while (b) [a, b] = [b, a % b];
@@ -57,9 +57,9 @@ export function decimal(value: unknown, field: string, options: { positive?: boo
     fail("Expected an ordinary decimal number without separators or exponents.", field);
   }
   const result = Fraction.of(value);
-  if ((String(value).split(".")[1]?.length ?? 0) > digits) fail(`Use at most ${digits} decimal places.`, field);
+  if ((String(value).split(".")[1]?.length ?? 0) > digits) invalid(`Use at most ${digits} decimal places.`, field);
   if (result.cmp(ZERO) < 0 || (positive && result.cmp(ZERO) === 0) || result.cmp(Fraction.of(max)) > 0) {
-    fail(`Expected a ${positive ? "positive" : "non-negative"} value no greater than ${max}.`, field);
+    invalid(`Expected a ${positive ? "positive" : "non-negative"} value no greater than ${max}.`, field);
   }
   return result;
 }

@@ -1,3 +1,8 @@
 name = "unitprice"
 main = "src/index.ts"
 compatibility_date = "2026-12-11"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1101"
+simple = { limit = 120, period = 60 }
